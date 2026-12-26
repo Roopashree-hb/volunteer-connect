@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: volunteer-connect
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements-render.txt
+    startCommand: bash start_render.sh
+    healthCheckPath: /
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        value: sqlite:///volunteerconnect.db
+      - key: APP_TIMEZONE
+        value: Asia/Kolkata
+      - key: PYTHON_VERSION
+        value: "3.12.12"
+      - key: SESSION_COOKIE_SECURE
+        value: "1"

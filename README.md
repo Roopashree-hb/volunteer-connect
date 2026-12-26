@@ -141,3 +141,22 @@ The original migrations are included, and database/schema.sql is retained.
 - Volunteer refreshes the QR page to obtain a check-out code after successful check-in; NGO scans it again to record checkout. Duplicate, wrong-event, wrong-organization, forged, expired, and out-of-window scans are rejected. Existing manual attendance remains available.
 - QR images use ReportLab (already in your dependencies); no new Python libraries or pip install required. Browser scanner uses native BarcodeDetector where available and jsQR CDN otherwise. Webcam access requires permission and a secure context (localhost or HTTPS). If the browser lacks camera access or the CDN is unavailable, copy/paste the manual code to test the same server-side operation. A QR code may be relayed within its short validity: staff must check the person's identity. Localhost on your Mac is NOT accessible from a phone by default; use two browser profiles on your Mac or deploy to HTTPS for cross-device use.
 - The schema now has 21 application tables plus Alembic version. The migration is additive; restoring the timestamped pre-upgrade backup is the safe rollback.
+
+## Render free demo deployment
+
+Connect the GitHub repository to Render as a Python Web Service (or use the
+included render.yaml Blueprint). Use free instance type, Build Command
+`pip install -r requirements-render.txt` and Start Command
+`bash start_render.sh`. Set SECRET_KEY to a new randomly generated value,
+APP_TIMEZONE to Asia/Kolkata, SESSION_COOKIE_SECURE to 1, and PYTHON_VERSION
+to 3.12.12. Do not upload a personal .env or database. The startup script
+runs migrations and seeds reference data; register fresh NGO and volunteer
+accounts through the website. Flask's existing local installation is unaffected.
+
+IMPORTANT: Render free services have ephemeral filesystems. SQLite rows and
+uploaded images can disappear after a restart or idle spin-down. This is for
+a short-lived demonstration only. For lasting SQLite data, choose a host with
+persistent storage, such as PythonAnywhere, or obtain approval for a paid
+Render disk and configure both database and upload directories on that disk.
+No personal database is transferred. Do not enter real personal information
+into the public demo.
