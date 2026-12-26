@@ -1,0 +1,481 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+Volunteer Registration | VolunteerConnect
+{% endblock %}
+
+{% block content %}<div class="container pt-3 text-end"><a class="btn btn-outline-success" href="{{ url_for('auth.register_ngo') }}">Register as NGO instead</a></div>
+
+<section class="registration-section py-5">
+
+    <div class="container">
+
+        <div class="registration-card">
+
+            <div class="text-center mb-5">
+
+                <div class="auth-icon mx-auto mb-3">
+                    <i class="bi bi-person-plus"></i>
+                </div>
+
+                <h1>Become a Volunteer</h1>
+
+                <p class="text-muted">
+                    Join our community and make a difference.
+                </p>
+
+                <small class="text-muted">
+                    Fields marked with * are required.
+                </small>
+
+            </div>
+
+            <form method="POST"
+                  action="{{ url_for('auth.register') }}"
+                  enctype="multipart/form-data">
+
+                <input type="hidden"
+                       name="csrf_token"
+                       value="{{ csrf_token() }}">
+
+                <!-- SECTION 1: PERSONAL INFORMATION -->
+
+                <div class="registration-group">
+
+                    <h4 class="section-heading">
+                        <i class="bi bi-person"></i>
+                        Personal Information
+                    </h4>
+
+                    <div class="row g-3">
+
+                        <div class="col-md-6">
+
+                            <label class="form-label"
+                                   for="full_name">
+                                Full Name *
+                            </label>
+
+                            <input type="text"
+                                   id="full_name"
+                                   name="full_name"
+                                   class="form-control"
+                                   placeholder="Enter your full name"
+                                   maxlength="100"
+                                   value="{{ request.form.get('full_name', '') }}"
+                                   required>
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <label class="form-label"
+                                   for="phone">
+                                Phone Number *
+                            </label>
+
+                            <input type="tel"
+                                   id="phone"
+                                   name="phone"
+                                   class="form-control"
+                                   placeholder="Enter your phone number"
+                                   maxlength="16"
+                                   value="{{ request.form.get('phone', '') }}"
+                                   required>
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <label class="form-label"
+                                   for="date_of_birth">
+                                Date of Birth *
+                            </label>
+
+                            <input type="date"
+                                   id="date_of_birth"
+                                   name="date_of_birth"
+                                   class="form-control"
+                                   value="{{ request.form.get('date_of_birth', '') }}"
+                                   required>
+
+                        </div>
+
+                        <div class="col-12">
+
+                            <label class="form-label"
+                                   for="address">
+                                Address *
+                            </label>
+
+                            <textarea id="address"
+                                      name="address"
+                                      class="form-control"
+                                      rows="3"
+                                      maxlength="500"
+                                      placeholder="Enter your complete address"
+                                      required>{{ request.form.get('address', '') }}</textarea>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- SECTION 2: ACCOUNT INFORMATION -->
+
+                <div class="registration-group">
+
+                    <h4 class="section-heading">
+                        <i class="bi bi-shield-lock"></i>
+                        Account Information
+                    </h4>
+
+                    <div class="row g-3">
+
+                        <div class="col-12">
+
+                            <label class="form-label"
+                                   for="email">
+                                Email Address *
+                            </label>
+
+                            <input type="email"
+                                   id="email"
+                                   name="email"
+                                   class="form-control"
+                                   maxlength="150"
+                                   autocomplete="email"
+                                   placeholder="Enter your email"
+                                   value="{{ request.form.get('email', '') }}"
+                                   required>
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <label class="form-label"
+                                   for="password">
+                                Password *
+                            </label>
+
+                            <div class="input-group">
+
+                                <input type="password"
+                                       id="password"
+                                       name="password"
+                                       class="form-control"
+                                       minlength="8"
+                                       maxlength="128"
+                                       autocomplete="new-password"
+                                       placeholder="Create password"
+                                       required>
+
+                                <button type="button"
+                                        id="togglePassword"
+                                        class="btn btn-outline-secondary"
+                                        aria-label="Show password"
+                                        aria-pressed="false">
+
+                                    <i class="bi bi-eye"></i>
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <label class="form-label"
+                                   for="confirm_password">
+                                Confirm Password *
+                            </label>
+
+                            <input type="password"
+                                   id="confirm_password"
+                                   name="confirm_password"
+                                   class="form-control"
+                                   maxlength="128"
+                                   autocomplete="new-password"
+                                   placeholder="Confirm password"
+                                   required>
+
+                        </div>
+
+                        <div class="col-12">
+
+                            <div class="password-requirements">
+
+                                <strong>Password requirements:</strong>
+
+                                <ul class="mb-0 mt-2">
+
+                                    <li>At least 8 characters</li>
+                                    <li>One uppercase letter</li>
+                                    <li>One lowercase letter</li>
+                                    <li>One number</li>
+                                    <li>One special character</li>
+
+                                </ul>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- SECTION 3: SKILLS AND INTERESTS -->
+
+                <div class="registration-group">
+
+                    <h4 class="section-heading">
+                        <i class="bi bi-lightbulb"></i>
+                        Skills and Interests
+                    </h4>
+
+                    <label class="form-label">
+                        Your Skills *
+                    </label>
+
+                    <p class="small text-muted">
+                        Select all skills that apply to you.
+                    </p>
+
+                    <div class="row g-2 mb-4">
+
+                        {% for skill in skills %}
+
+                        <div class="col-md-4 col-sm-6">
+
+                            <div class="selection-item">
+
+                                <input type="checkbox"
+                                       class="form-check-input"
+                                       name="skills"
+                                       value="{{ skill.id }}"
+                                       id="skill_{{ skill.id }}"
+                                       {% if skill.id|string in request.form.getlist('skills') %}
+                                       checked
+                                       {% endif %}>
+
+                                <label for="skill_{{ skill.id }}">
+                                    {{ skill.name }}
+                                </label>
+
+                            </div>
+
+                        </div>
+
+                        {% else %}
+
+                        <p class="text-muted">
+                            No skills are currently available.
+                        </p>
+
+                        {% endfor %}
+
+                    </div>
+
+                    <label class="form-label">
+                        Your Interests *
+                    </label>
+
+                    <p class="small text-muted">
+                        Select the causes you are interested in.
+                    </p>
+
+                    <div class="row g-2">
+
+                        {% for interest in interests %}
+
+                        <div class="col-md-4 col-sm-6">
+
+                            <div class="selection-item">
+
+                                <input type="checkbox"
+                                       class="form-check-input"
+                                       name="interests"
+                                       value="{{ interest.id }}"
+                                       id="interest_{{ interest.id }}"
+                                       {% if interest.id|string in request.form.getlist('interests') %}
+                                       checked
+                                       {% endif %}>
+
+                                <label for="interest_{{ interest.id }}">
+                                    {{ interest.name }}
+                                </label>
+
+                            </div>
+
+                        </div>
+
+                        {% else %}
+
+                        <p class="text-muted">
+                            No interests are currently available.
+                        </p>
+
+                        {% endfor %}
+
+                    </div>
+
+                </div>
+
+                <!-- SECTION 4: AVAILABILITY -->
+
+                <div class="registration-group">
+
+                    <h4 class="section-heading">
+                        <i class="bi bi-calendar-week"></i>
+                        Availability
+                    </h4>
+
+                    <p class="text-muted">
+                        Select your available days and timings.
+                        Choose at least one day.
+                    </p>
+
+                    {% for day in days %}
+
+                    <div class="availability-row">
+
+                        <div class="row align-items-center g-3">
+
+                            <div class="col-md-4">
+
+                                <div class="form-check">
+
+                                    <input type="checkbox"
+                                           class="form-check-input availability-checkbox"
+                                           name="availability_days"
+                                           value="{{ day }}"
+                                           id="day_{{ day }}"
+                                           {% if day in request.form.getlist('availability_days') %}
+                                           checked
+                                           {% endif %}>
+
+                                    <label class="form-check-label"
+                                           for="day_{{ day }}">
+                                        {{ day }}
+                                    </label>
+
+                                </div>
+
+                            </div>
+
+                            <div class="col-md-4">
+
+                                <label class="form-label small"
+                                       for="start_{{ day }}">
+                                    Start Time
+                                </label>
+
+                                <input type="time"
+                                       class="form-control availability-time"
+                                       id="start_{{ day }}"
+                                       name="start_{{ day }}"
+                                       value="{{ request.form.get('start_' ~ day, '') }}">
+
+                            </div>
+
+                            <div class="col-md-4">
+
+                                <label class="form-label small"
+                                       for="end_{{ day }}">
+                                    End Time
+                                </label>
+
+                                <input type="time"
+                                       class="form-control availability-time"
+                                       id="end_{{ day }}"
+                                       name="end_{{ day }}"
+                                       value="{{ request.form.get('end_' ~ day, '') }}">
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    {% endfor %}
+
+                </div>
+
+                <!-- SECTION 5: PROFILE PHOTO -->
+
+                <div class="registration-group">
+
+                    <h4 class="section-heading">
+                        <i class="bi bi-camera"></i>
+                        Profile Photo
+                    </h4>
+
+                    <div class="text-center mb-3">
+
+                        <div id="photoPlaceholder"
+                             class="profile-photo-placeholder mx-auto">
+
+                            <i class="bi bi-person-circle"></i>
+
+                        </div>
+
+                        <img id="photoPreview"
+                             class="profile-photo-preview d-none"
+                             alt="Profile photo preview">
+
+                    </div>
+
+                    <label class="form-label"
+                           for="profile_photo">
+                        Upload Profile Photo (Optional)
+                    </label>
+
+                    <input type="file"
+                           id="profile_photo"
+                           name="profile_photo"
+                           class="form-control"
+                           accept=".jpg,.jpeg,.png">
+
+                    <small class="text-muted">
+                        JPG, JPEG or PNG. Maximum size: 2 MB.
+                    </small>
+
+                </div>
+
+                <!-- SUBMIT BUTTON -->
+
+                <div class="text-center mt-4">
+
+                    <button type="submit"
+                            class="btn btn-success btn-lg w-100">
+
+                        <i class="bi bi-person-plus"></i>
+                        Create Volunteer Account
+
+                    </button>
+
+                    <p class="mt-3 mb-0">
+
+                        Already have an account?
+
+                        <a href="{{ url_for('auth.login') }}">
+                            Login here
+                        </a>
+
+                    </p>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

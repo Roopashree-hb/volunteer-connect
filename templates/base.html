@@ -1,0 +1,217 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {% block title %}VolunteerConnect{% endblock %}
+    </title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    {% block head %}{% endblock %}
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top">
+    <div class="container">
+
+        <a class="navbar-brand" href="{{ url_for('home') }}">
+            {% if ngo and ngo.logo %}<img src="{{ url_for('static',filename=ngo.logo) }}" class="brand-logo" alt="">{% else %}<i class="bi bi-heart-fill"></i>{% endif %} {{ ngo.ngo_name if ngo else "VolunteerConnect" }}
+        </a>
+
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#mainNavbar"
+                aria-controls="mainNavbar"
+                aria-expanded="false"
+                aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNavbar">
+
+            <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
+<li class="nav-item"><a class="nav-link" href="{{ url_for('events.ngo_directory') }}">NGOs</a></li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('home') }}">
+                        Home
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('home') }}#about">
+                        About
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('events.browse') }}">
+                        Events
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('home') }}#gallery">
+                        Gallery
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('home') }}#contact">
+                        Contact
+                    </a>
+                </li>
+
+                
+{% if current_user.is_authenticated %}
+<li class="nav-item"><a class="nav-link" href="{{ url_for('volunteer.notifications') }}" aria-label="Notifications"><i class="bi bi-bell"></i>{% if unread %} {{ unread }}{% endif %}</a></li>
+
+<li class="nav-item">
+    <a class="btn btn-green"
+       href="{{ url_for('dashboard') }}">
+        Dashboard
+    </a>
+</li>
+
+<li class="nav-item">
+    <form method="POST"
+          action="{{ url_for('auth.logout') }}">
+
+        <input type="hidden"
+               name="csrf_token"
+               value="{{ csrf_token() }}">
+
+        <button type="submit"
+                class="btn btn-outline-danger">
+            Logout
+        </button>
+
+    </form>
+</li>
+
+{% else %}
+
+<li class="nav-item">
+    <a class="btn btn-outline-success"
+       href="{{ url_for('auth.login') }}">
+        Login
+    </a>
+</li>
+
+<li class="nav-item">
+    <a class="btn btn-green"
+       href="{{ url_for('auth.register') }}">
+        Join as Volunteer
+    </a>
+</li>
+<li class="nav-item"><a class="btn btn-outline-success" href="{{ url_for('auth.register_ngo') }}">Register NGO</a></li>
+
+{% endif %}
+
+
+            </ul>
+        </div>
+    </div>
+</nav>
+
+
+<main>
+
+    {% with messages = get_flashed_messages(
+        with_categories=true
+    ) %}
+
+        {% if messages %}
+
+            <div class="container mt-3">
+
+                {% for category, message in messages %}
+
+                    <div class="alert alert-{{ category }}
+                                alert-dismissible fade show"
+                            role="alert">
+
+                        {{ message }}
+
+                        <button type="button"
+                                class="btn-close"
+                                data-bs-dismiss="alert"
+                                aria-label="Close">
+                        </button>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% endif %}
+
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+
+</main>
+
+
+<footer class="site-footer">
+    <div class="container">
+
+        <div class="row g-4">
+
+            <div class="col-md-5">
+                <h4>{{ ngo.ngo_name if ngo else "VolunteerConnect" }}</h4>
+                <p>
+                    Connecting compassionate people with
+                    meaningful opportunities to serve.
+                </p>
+            </div>
+
+            <div class="col-md-3">
+                <h5>Quick Links</h5>
+
+                <a href="{{ url_for('home') }}#about">About Us</a>
+                <a href="{{ url_for('events.browse') }}">Events</a>
+                <a href="{{ url_for('auth.register') }}">Become a Volunteer</a>
+            </div>
+
+            <div class="col-md-4">
+                <h5>Get Involved</h5>
+                {% if ngo %}<p>{{ ngo.tagline or '' }}</p>{% for label,link in [('Website',ngo.website_url),('Facebook',ngo.facebook_url),('Instagram',ngo.instagram_url),('LinkedIn',ngo.linkedin_url)] %}{% if link and (link.startswith('https://') or link.startswith('http://')) %}<a href="{{ link }}" rel="noopener noreferrer">{{ label }}</a>{% endif %}{% endfor %}{% endif %}
+            </div>
+
+        </div>
+
+        <hr>
+
+        <p class="text-center mb-0">
+            &copy; VolunteerConnect. All rights reserved.
+        </p>
+
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+
+<script src="{{ url_for('static', filename='js/main.js') }}">
+</script>
+
+{% block scripts %}{% endblock %}
+
+</body>
+</html>

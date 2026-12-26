@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="workspace">
+<aside class="workspace-sidebar">
+ <div class="sidebar-brand"><i class="bi bi-heart-fill"></i> VolunteerConnect</div>
+ <div class="sidebar-user">{{ current_user.full_name }}<small>{{ "NGO" if current_user.role=="admin" else "Volunteer" }}{% if current_user.role=="admin" and current_user.ngo_profile %} · {{ current_user.ngo_profile.ngo_name }}{% endif %}</small></div>
+ {% if current_user.role=='admin' %}
+ {% set links=[('admin_dashboard','speedometer2','Overview'),('admin.volunteers','people','Volunteers'),('events.manage','calendar-event','Events'),('events.applications','clipboard-check','Applications'),('attendance.index','person-check','Attendance'),('admin.activities','journal-text','Activities'),('reports.index','bar-chart','Reports'),('admin.feedback','star','Feedback'),('volunteer.notifications','bell','Notifications'),('admin.settings','gear','Settings'),('admin.logs','clock-history','Audit log')] %}
+ {% else %}
+ {% set links=[('volunteer_dashboard','speedometer2','Overview'),('events.browse','calendar-event','Explore events'),('volunteer.applications','clipboard-check','My applications'),('volunteer.history','person-check','Attendance & feedback'),('certificates.index','award','Certificates'),('volunteer.notifications','bell','Notifications'),('volunteer.profile','person','My profile')] %}
+ {% endif %}
+ <nav>{% for endpoint,icon,label in links %}<a href="{{ url_for(endpoint) }}" class="{{ 'active' if request.endpoint==endpoint else '' }}"><i class="bi bi-{{ icon }}"></i>{{ label }}{% if endpoint=='volunteer.notifications' and unread %}<span class="ms-auto status status-pending">{{ unread }}</span>{% endif %}</a>{% endfor %}</nav>
+ <form method="post" action="{{ url_for('auth.logout') }}" class="mt-3"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn btn-outline-light w-100">Log out</button></form>
+</aside>
+<section class="workspace-main"><div class="page-heading"><div><h1>{% block page_title %}Dashboard{% endblock %}</h1><p>{% block page_subtitle %}{% endblock %}</p></div>{% block page_action %}{% endblock %}</div>{% block workspace %}{% endblock %}</section>
+</div>
+{% endblock %}

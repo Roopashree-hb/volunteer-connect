@@ -1,0 +1,12 @@
+venv/
+.venv/
+.env
+__pycache__/
+*.pyc
+*.db
+*.db-wal
+*.db-shm
+instance/
+.DS_Store
+.pytest_cache/
+static/uploads/

@@ -1,0 +1,1 @@
+{% extends 'dashboard_base.html' %}{% from 'macros.html' import regtable %}{% block page_title %}My applications{% endblock %}{% block page_subtitle %}Track the status of your event requests.{% endblock %}{% block workspace %}<div class="panel">{{ regtable(registrations) }}</div>{% endblock %}
